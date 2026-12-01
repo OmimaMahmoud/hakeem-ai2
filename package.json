@@ -1,0 +1,11 @@
+{
+  "name": "hakeem-ai",
+  "version": "2.0.0",
+  "private": true,
+  "description": "ترابط حكيم AI — سجل صحي موحد (اليمن) بقاعدة بيانات SQLite وخادم Node ومساعد Gemini",
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "reseed": "node scripts/reseed.js"
+  }
+}

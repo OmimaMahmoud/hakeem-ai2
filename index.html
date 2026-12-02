@@ -2674,7 +2674,8 @@
             <span class="text-xs font-bold text-teal-300"><i class="fa-solid fa-link ml-1"></i>السجل الموحد:</span>
             <input id="uni-nid" inputmode="numeric" maxlength="11" placeholder="الرقم الوطني (11 خانة)" class="bg-slate-800 border border-slate-700 text-white text-xs rounded-xl px-3 py-1.5 w-44 font-en" />
             <button type="submit" class="text-xs font-bold px-3 py-1.5 rounded-xl bg-teal-600 hover:bg-teal-700 cursor-pointer">بحث بالرقم الوطني</button>
-            ${p._ext ? `<span class="bg-amber-500/20 border border-amber-400 text-amber-200 text-xs font-bold px-2.5 py-1 rounded-lg">سجل موحد من ${esc(p.ownerFacilityName)} — الكتابة لبيانات منشأتك فقط</span>` : ''}
+          ${p._ext ? `<span class="bg-amber-500/20 border border-amber-400/30 text-amber-200 text-xs font-bold px-2.5 py-1 rounded-lg">سجل موحد من ${esc(p.ownerFacilityName)} — الكتابة لبيانات منشأتك فقط${(() => { const s = Array.from(new Set([p.ownerFacilityName, ...(p.visits || []).map(v => v && (v.facilityName || v.hospital)), ...(p.medications || []).map(m => m && m.facilityName), ...(p.labResults || []).map(l => l && l.facilityName)].map(x => String(x || '').trim()).filter(Boolean))); return s.length > 1 ? ` · عدة منشآت (${s.length}): ${esc(s.join('، '))}` : ''; })()}</span>` : ''}
+
           </form>
 
           ${appState.isNewPatientMode ? `

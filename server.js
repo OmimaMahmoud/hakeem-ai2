@@ -59,6 +59,8 @@ function initDb(file, log) {
     log('Empty database: seeding 20 facilities with synthetic demo data…');
     seedAll(db, { log: () => {}, csvPath: path.join(path.dirname(file), 'accounts.csv') });
   } else if (process.env.DEMO_TOPUP !== '0') topUp(db, log);
+  
+try { require('./lib/shared-demo').ensureSharedDemo(db, path.dirname(file), log); } catch (e) { if (log) log('shared-demo error: ' + e.message); }
   return db;
 }
 if (require.main === module) {

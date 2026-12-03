@@ -1700,11 +1700,14 @@
       }
     }
 
-    function toggleFacilityActiveStatus(facId) {
+    async function toggleFacilityActiveStatus(facId) {
       const fac = appState.facilities.find(f => f.id === facId);
       if (!fac) return;
       const oldSt = fac.status;
-      fac.status = fac.status === 'نشطة' ? 'موقوفة' : 'نشطة';
+      try {
+        const r = await api('PUT', '/api/facilities/' + encodeURIComponent(facId), { status: oldSt === 'نشطة' ? 'موقوفة' : 'نشطة' });
+        fac.status = r.facility.status;
+      } catch (err) { showToast(err.message || 'تعذر تحديث حالة المنشأة', 'error'); return; }
       logAudit('تغيير حالة منشأة', fac.name, oldSt, fac.status);
       showToast(`تم تحديث حالة "${fac.name}" إلى: ${fac.status}`, 'info');
       renderApp();

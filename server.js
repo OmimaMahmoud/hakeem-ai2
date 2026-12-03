@@ -23,7 +23,7 @@ const ai = require('./api/ai');
 const aikeys = require('./lib/aikeys');
 
 const PORT = parseInt(process.env.PORT, 10) || 3000;
-const DB_FILE = process.env.DB_PATH || path.join(__dirname, 'data', 'hakeem.db');
+const DB_FILE = path.resolve(process.env.DB_PATH || path.join(__dirname, 'data', 'hakeem.db'));
 const INDEX = path.join(__dirname, 'index.html');
 
 function createApp(db) {
@@ -70,5 +70,7 @@ if (require.main === module) {
     if (ENV_LOADED.length) console.log('Loaded environment file:', ENV_LOADED.join(', '));
     console.log(`Hakeem on :${PORT} — DB ${DB_FILE} — AI ${ks.length ? ks.length + ' key(s) (' + env + ' from environment, ' + (ks.length - env) + ' from the admin screen)' : 'NOT configured: set GEMINI_API_KEY in .env, or add keys from the Ministry account'}`);
   });
+  const closeDb = () => { try { db.exec('PRAGMA wal_checkpoint(TRUNCATE)'); db.close(); } catch (_) {} process.exit(0); };
+['SIGINT', 'SIGTERM', 'SIGHUP'].forEach(s => process.on(s, closeDb));
 }
 module.exports = { createApp, initDb };
